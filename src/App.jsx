@@ -29,7 +29,7 @@ console.log(cart);
         <input type="radio" name="my_tabs_1" className="tab rounded-3xl w-40 " aria-label="Model"
           defaultChecked
   onClick={()=> setActiveTab("Model")}      />
-        <input type="radio" name="my_tabs_1" className="tab rounded-3xl w-40" aria-label="Cart"
+        <input type="radio" name="my_tabs_1" className="tab rounded-3xl w-40" aria-label={`Cart (${cart.length})`}
   onClick={()=> setActiveTab("Cart")}      />
 </div>
       

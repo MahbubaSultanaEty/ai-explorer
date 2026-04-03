@@ -1,5 +1,6 @@
 import React from 'react'; 
 import { MdDeleteOutline } from "react-icons/md";
+import { toast } from 'react-toastify';
 
 const Cart = ({ cart, setCart }) => {
     
@@ -7,13 +8,15 @@ const Cart = ({ cart, setCart }) => {
     console.log(totalPrice);
 
     const handlePayment = () => {
-        setCart([])
+        setCart([]);
+        toast.success("Payment successfull")
     };
 
     const handleDelete = (item) => {
        const filteredCart = cart.filter(cartItem => cartItem.id !== item.id)
         console.log(filteredCart);
-        setCart(filteredCart)
+        setCart(filteredCart);
+        toast.error("Item deleted from the cart")
         // setCart()
     }
 

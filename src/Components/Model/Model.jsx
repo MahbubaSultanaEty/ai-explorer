@@ -1,13 +1,22 @@
 import React from 'react';
 import { RxDividerVertical } from 'react-icons/rx';
 import { useState } from 'react';
+import { toast } from 'react-toastify';
 
 const Model = ({ model, cart, setCart }) => {
     const [isSubscribe, setIsSubscribe] = useState(false);
 
     const handleSubscription = () => {
-        setIsSubscribe(true);
-        setCart([...cart, model])
+      setIsSubscribe(true);
+      
+      const isFound = cart.find(item => item.id === model.id);
+      if (isFound) {
+        toast.error("Item already exist in cart")
+        return;
+      }
+
+      setCart([...cart, model]);
+      toast.success("Item added to cart")
     }
 
     return (<div className="card bg-base-100 w-96 shadow-sm">
