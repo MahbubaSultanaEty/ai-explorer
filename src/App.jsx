@@ -33,7 +33,7 @@ console.log(cart);
   onClick={()=> setActiveTab("Cart")}      />
 </div>
       
-        {activeTab === "Model" ?<Models cart={cart} setCart={setCart} modelPromise={modelPromise}></Models >: <Cart cart={cart}></Cart>}
+      {activeTab === "Model" ? <Models cart={cart} setCart={setCart} modelPromise={modelPromise}></Models > : <Cart setCart={setCart} cart={cart}></Cart>}
       <Footer></Footer>
     </>
   )
